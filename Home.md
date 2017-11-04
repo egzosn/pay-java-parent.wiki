@@ -52,34 +52,6 @@
    5.[交易辅助接口](微信_交易辅助接口?parent=微信)
 
 
-
-#### 富友
-
-   1.[快速入门](https://gitee.com/egzosn/pay-java-parent)
-
-   2.[账户信息配置(FuiouPayConfigStorage)](https://gitee.com/egzosn/pay-java-parent)
-
-   3.[支付回调消息回复](https://gitee.com/egzosn/pay-java-parent)
-
-   4.[发起支付接口](https://gitee.com/egzosn/pay-java-parent)
-
-   5.[交易辅助接口](https://gitee.com/egzosn/pay-java-parent)
-
-
-
-#### 友店
-
-   1.[快速入门](https://gitee.com/egzosn/pay-java-parent)
-
-   2.[账户信息配置(WxYouDianPayConfigStorage)](https://gitee.com/egzosn/pay-java-parent)
-
-   3.[支付回调消息回复](https://gitee.com/egzosn/pay-java-parent)
-
-   4.[发起支付接口](https://gitee.com/egzosn/pay-java-parent)
-
-   5.[交易辅助接口](https://gitee.com/egzosn/pay-java-parent)
-
-
 ---
 
     
