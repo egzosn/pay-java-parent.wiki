@@ -179,4 +179,40 @@ http代理
 
 ```
 
+#### HttpStringEntity请求实体的使用,可设置请求头的扩展
+ **以下列举几种使用方式** 
+
+key-value的形式,等同于上面post请求的方式二，Header构造式参数设置请求头
+```
+ //请求参数
+Map<String, Object> request = new HashMap<String, Object>(2);
+request.put("id", "1");
+request.put("type", "APP");
+//请求头信息
+Header header = new BasicHeader("p1","请求头参数");
+//创建请求实体
+HttpStringEntity entity = new HttpStringEntity(request, header);
+JSONObject response = getHttpRequestTemplate().postForObject("http://egan.in/pay/1/f/APP", entity, JSONObject.class);
+
+```
+
+
+json的形式,Map式请求头集设置
+```
+//请求参数
+Map<String, Object> request = new HashMap<String, Object>(2);
+request.put("id", "1");
+request.put("type", "APP");
+
+//创建请求实体
+HttpStringEntity entity = new HttpStringEntity(JSON.toJSONString(request), ContentType.APPLICATION_JSON);
+//创建请求头信息集
+Map<String, String> headers = new HashMap<>(2);
+headers.put("p1","请求头参数1");
+headers.put("p2","请求头参数2");
+//设置请求头
+entity.setHeaders(headers);
+JSONObject response = getHttpRequestTemplate().postForObject("http://egan.in/pay/1/f/APP", entity, JSONObject.class);
+```
+`简单讲述了两种的方式，具体使用请在开发时调用对应方法查看`
 
