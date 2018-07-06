@@ -8,25 +8,32 @@
 #####在某些环境下，应用程序必须通过代理才能够访问支付接口，SSL请求证书用户支付所需比如微信退款等
 
 
-http代理  
+#### http代理  
 
-    1. httpProxyHost     http代理地址
+    1. httpProxyHost        http代理地址
 
-    2. httpProxyPort      代理端口
+    2. httpProxyPort        代理端口
 
-    3. httpProxyUsername     代理用户名（非必需，看代理服务器选择）
+    3. authUsername         请求授权用户名（非必需，看代理服务器选择）
 
-    4. httpProxyPassword     代理密码（非必需，看代理服务器选择）
+    4. authPassword         请求授权密码（非必需，看代理服务器选择）
 
     
 #### SSL证书配置信息
 
-    5. keystorePath       https请求所需的证书（PKCS12）地址，请使用绝对路径
+    5. keystorePath         https请求所需的证书（PKCS12）地址，请使用绝对路径
 
-    6. storePassword      证书对应的密码
+    6. storePassword        证书对应的密码
 
+    7. isPath               #keystore 是否为https请求所需的证书（PKCS12）的地址,默认为地址，否则为证书信息串
 
  `你可以在构造自己的PayConfigStorage的时候设置HttpConfigStorage对应的代理配置与SSL相关证书 `
+  
+#### http连接池相关
+    8. maxTotal            最大连接数
+    
+    9. defaultMaxPerRoute  默认的每个路由的最大连接数
+`这里这两个参数（maxTotal，defaultMaxPerRoute）同时设置时开启连接池，默认状态下不开启连接池，而是用一个支付账户一个连接的方式`
 
 <br/>
 
@@ -150,7 +157,7 @@ http代理
     String result = template.getForObject("http://egan.in/pay/{id}/f/{type}", String.class,"1","APP")
 
 
-     Map<String, String> uriVariables = new HashMap<String, String>();
+     Map<String, String> uriVariables = new HashMap<String, String>(2);
      uriVariables.put("id", "1");
      uriVariables.put("type", "APP");
      String result = getForObject("http://egan.in/pay/{id}/f/{type}", String.class, uriVariables)；
@@ -164,13 +171,12 @@ http代理
     String result = template.postForObject("http://egan.in/pay/{id}/f/{type}", "name=张三&age=16", String.class,"1","APP")
 
     //第二种方式： 发送一个Map，返回一个Order类型的结果集（与第一种方式原理一至）
-    Map<String, String> request = new HashMap<String, String>();
+    Map<String, String> request = new HashMap<String, String>(2);
     request.put("id", "1");
     request.put("type", "APP");
     //这里的结果集为非字符串那么返回信息必须是能进行转化为实体结果集,比如JSON，XML
     Order result = template.postForObject("http://egan.in/pay/1/f/APP", request, Order.class)
  
-
     //第三种方式： 发送一个自定义对象，返回一个String类型的结果集，这种方式与前面两种方式不一样的点在于是将请求对象序列化成json发送并改变请求内容类型为json  ContentType.APPLICATION_JSON
     PayOrder request = new PayOrder();
     request.setSubject("商品标题");
