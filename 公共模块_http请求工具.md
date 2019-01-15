@@ -21,7 +21,7 @@
     
 #### SSL证书配置信息
 
-    5. keystorePath         https请求所需的证书（PKCS12）地址，请使用绝对路径
+    5. keystorePath         https请求所需的证书（PKCS12）,支持方式：1.文件路径(绝对路劲)，2.证书文件信息串，3.证书输入流
 
     6. storePassword        证书对应的密码
 
