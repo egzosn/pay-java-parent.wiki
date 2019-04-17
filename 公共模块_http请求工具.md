@@ -21,11 +21,11 @@
     
 #### SSL证书配置信息
 
-    5. keystorePath         https请求所需的证书（PKCS12）,支持方式：1.文件路径(绝对路劲)，2.证书文件信息串，3.证书输入流
+    5. keystore         https请求所需的证书（PKCS12）,支持方式：1.文件路径(绝对路径)，2.证书文件信息串，3.证书输入流
 
     6. storePassword        证书对应的密码
 
-    7. isPath               #keystore 是否为https请求所需的证书（PKCS12）的地址,默认为地址，否则为证书信息串
+    7. certStoreType        证书存储类型 #keystore 是否为https请求所需的证书（PKCS12）的地址,默认为地址，否则为证书信息串，文件流 
 
  `你可以在构造自己的PayConfigStorage的时候设置HttpConfigStorage对应的代理配置与SSL相关证书 `
   
@@ -140,9 +140,13 @@
 
          /* 网络请求ssl证书 根据需求进行设置**/
         //设置ssl证书路径
-        httpConfigStorage.setKeystorePath("证书绝对路径");
+        // httpConfigStorage.setKeystore(WxPayController.class.getResourceAsStream("/证书文件"));
+        httpConfigStorage.setKeystore("证书绝对路径");
         //设置ssl证书对应的密码
         httpConfigStorage.setStorePassword("证书对应的密码");
+        //设置ssl证书对应的存储方式，这里默认为文件地址
+        httpConfigStorage.setCertStoreType(CertStoreType.PATH);
+
         /* /网络请求ssl证书**/
 
     //创建一个带http代理、SSL证书支持请求模板
