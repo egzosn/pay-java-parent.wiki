@@ -54,6 +54,19 @@
 
 ---
 
+
+#### paypal(贝宝)
+
+   1.[快速入门](paypal_快速入门?parent=paypal(贝宝))
+
+   2.[账户信息配置(PayPalConfigStorage)](PayPalConfigStorage?parent=paypal(贝宝))
+
+   3.[支付回调消息回复](paypal_支付回调消息回复?parent=paypal(贝宝))
+
+   4.[发起支付接口](paypal_发起支付接口?parent=paypal(贝宝))
+
+
+---
     
 
 ### 支付模块整合开发(针对多模块多账户支付)
