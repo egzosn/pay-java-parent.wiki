@@ -57,7 +57,7 @@
 
 #### paypal(贝宝)
 
-   1.[快速入门](paypal_快速入门?parent=paypal(贝宝))
+   1.[快速入门](paypal(贝宝)_快速入门?parent=paypal(贝宝))
 
    2.[账户信息配置(PayPalConfigStorage)](PayPalConfigStorage?parent=paypal(贝宝))
 
